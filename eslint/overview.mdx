@@ -1,0 +1,82 @@
+---
+title: 'Airbnb ESLint config overview'
+description: 'An overview of the two Airbnb ESLint config packages and when to use each.'
+keywords: ['eslint', 'airbnb', 'eslint-config-airbnb', 'eslint-config-airbnb-base', 'linting']
+---
+
+Airbnb publishes two ESLint shared config packages. Both enforce the [Airbnb JavaScript style guide](https://github.com/airbnb/javascript) and cover ECMAScript 6+, but they differ in scope.
+
+## Packages at a glance
+
+| Package | React rules | jsx-a11y | react-hooks | Peer deps |
+|---|---|---|---|---|
+| `eslint-config-airbnb` | Yes | Yes | Yes | eslint, import, react, react-hooks, jsx-a11y |
+| `eslint-config-airbnb-base` | No | No | No | eslint, import |
+
+## Which package should you use?
+
+Use **`eslint-config-airbnb`** when your project uses React. It includes all base JavaScript rules plus React, JSX, accessibility, and hooks linting.
+
+Use **`eslint-config-airbnb-base`** when your project does not use React — for example, a Node.js API, a CLI tool, or a plain JavaScript library. It has a lighter dependency footprint.
+
+<Note>
+`eslint-config-airbnb` depends on `eslint-config-airbnb-base` internally, so you only need to install one package.
+</Note>
+
+## Package pages
+
+<CardGroup cols={2}>
+  <Card
+    title="eslint-config-airbnb"
+    icon="react"
+    href="/eslint/eslint-config-airbnb"
+  >
+    Full config with React, JSX, accessibility, and hooks rules.
+  </Card>
+  <Card
+    title="eslint-config-airbnb-base"
+    icon="code"
+    href="/eslint/eslint-config-airbnb-base"
+  >
+    Base config without React — suitable for any JavaScript project.
+  </Card>
+</CardGroup>
+
+## Rule categories
+
+The configs are organized into rule files that you can explore individually.
+
+<CardGroup cols={2}>
+  <Card
+    title="Best practices"
+    icon="shield-check"
+    href="/eslint/rules-best-practices"
+  >
+    Error prevention rules covering code correctness and safe patterns.
+  </Card>
+  <Card
+    title="Style"
+    icon="paintbrush"
+    href="/eslint/rules-style"
+  >
+    Formatting and naming convention rules.
+  </Card>
+  <Card
+    title="Imports"
+    icon="package"
+    href="/eslint/rules-imports"
+  >
+    Import ordering, resolution, and module hygiene rules.
+  </Card>
+  <Card
+    title="React"
+    icon="react"
+    href="/eslint/rules-react"
+  >
+    React component, JSX, and prop-type rules.
+  </Card>
+</CardGroup>
+
+## Getting started
+
+See the [installation guide](/eslint/installation) for step-by-step setup instructions for both packages.

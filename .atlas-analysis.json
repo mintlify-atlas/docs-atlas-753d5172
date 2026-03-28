@@ -1,0 +1,108 @@
+{
+  "projectType": "sdk-library",
+  "projectName": "Airbnb JavaScript Style Guide",
+  "projectDescription": "Airbnb's opinionated JavaScript style guide with accompanying ESLint configs published to npm for enforcing consistent code style across projects.",
+  "theme": "palm",
+  "primaryColor": "#848c8e",
+  "lightColor": "#11161e",
+  "darkColor": "#cfd0d2",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Style Guide",
+        "groups": [
+          {
+            "group": "Introduction",
+            "pages": ["introduction", "getting-started"]
+          },
+          {
+            "group": "Core Language",
+            "pages": [
+              "style-guide/types-references",
+              "style-guide/objects-arrays",
+              "style-guide/destructuring-strings",
+              "style-guide/functions",
+              "style-guide/arrow-functions"
+            ]
+          },
+          {
+            "group": "Advanced Patterns",
+            "pages": [
+              "style-guide/classes-modules",
+              "style-guide/iterators-properties",
+              "style-guide/variables-hoisting",
+              "style-guide/control-flow"
+            ]
+          },
+          {
+            "group": "Code Style",
+            "pages": [
+              "style-guide/formatting",
+              "style-guide/naming-conventions",
+              "style-guide/comments-events"
+            ]
+          },
+          {
+            "group": "Specialized Guides",
+            "pages": [
+              "style-guide/react-jsx",
+              "style-guide/css-in-javascript"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "ESLint Config",
+        "groups": [
+          {
+            "group": "Getting Started",
+            "pages": [
+              "eslint/overview",
+              "eslint/installation"
+            ]
+          },
+          {
+            "group": "Packages",
+            "pages": [
+              "eslint/eslint-config-airbnb",
+              "eslint/eslint-config-airbnb-base"
+            ]
+          },
+          {
+            "group": "Rule Categories",
+            "pages": [
+              "eslint/rules-best-practices",
+              "eslint/rules-style",
+              "eslint/rules-imports",
+              "eslint/rules-react"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Comprehensive JavaScript style rules covering ES6+ syntax",
+    "Enforced via ESLint with published npm configs (eslint-config-airbnb and eslint-config-airbnb-base)",
+    "React/JSX style guide with accessibility rules",
+    "CSS-in-JavaScript conventions",
+    "Over 100 specific rules with good/bad code examples and rationale",
+    "Named after and maintained by Airbnb engineering"
+  ],
+  "publicApiSurface": [
+    "eslint-config-airbnb (npm package with React support)",
+    "eslint-config-airbnb-base (npm package without React)",
+    "eslint-config-airbnb/hooks (React hooks linting rules)",
+    "eslint-config-airbnb/whitespace (whitespace-only rules)",
+    "eslint-config-airbnb-base/legacy (ES5 linting)",
+    "rules/best-practices.js",
+    "rules/errors.js",
+    "rules/es6.js",
+    "rules/imports.js",
+    "rules/style.js",
+    "rules/variables.js",
+    "rules/react.js",
+    "rules/react-a11y.js",
+    "rules/react-hooks.js"
+  ]
+}

@@ -1,0 +1,175 @@
+---
+title: 'Installation'
+description: 'Step-by-step instructions for installing eslint-config-airbnb or eslint-config-airbnb-base.'
+keywords: ['eslint', 'airbnb', 'install', 'setup', 'peerdeps', 'eslintrc']
+---
+
+Both packages require you to install peer dependencies alongside the config itself. The easiest way to do this is with `npx install-peerdeps`.
+
+## Install eslint-config-airbnb (with React)
+
+<Steps>
+  <Step title="Install the package and its peer dependencies">
+    The quickest approach uses `install-peerdeps`, which resolves and installs all required peer packages in a single command.
+
+    <CodeGroup>
+
+    ```bash npm
+    npx install-peerdeps --dev eslint-config-airbnb
+    ```
+
+    ```bash yarn
+    npx install-peerdeps --dev eslint-config-airbnb --yarn
+    ```
+
+    ```bash pnpm
+    npx install-peerdeps --dev eslint-config-airbnb --pnpm
+    ```
+
+    </CodeGroup>
+
+    <Tip>
+    If you prefer to install manually, run `npm info "eslint-config-airbnb@latest" peerDependencies` to list each package and version, then install them individually.
+    </Tip>
+
+    The command installs:
+    - `eslint-config-airbnb`
+    - `eslint`
+    - `eslint-plugin-import`
+    - `eslint-plugin-react`
+    - `eslint-plugin-react-hooks`
+    - `eslint-plugin-jsx-a11y`
+  </Step>
+
+  <Step title="Extend the config in your .eslintrc">
+    Add `"extends": "airbnb"` to your ESLint configuration file.
+
+    ```json .eslintrc.json
+    {
+      "extends": "airbnb"
+    }
+    ```
+
+    Or in YAML format:
+
+    ```yaml .eslintrc.yml
+    extends: airbnb
+    ```
+  </Step>
+
+  <Step title="Enable React Hooks rules (optional)">
+    The default entry point does not enable the hooks plugin rules. To enable them, add `"airbnb/hooks"` to your `extends` array.
+
+    ```json .eslintrc.json
+    {
+      "extends": ["airbnb", "airbnb/hooks"]
+    }
+    ```
+
+    <Note>
+    Hooks rules require React 16.8 or later.
+    </Note>
+  </Step>
+</Steps>
+
+## Install eslint-config-airbnb-base (without React)
+
+<Steps>
+  <Step title="Install the package and its peer dependencies">
+    <CodeGroup>
+
+    ```bash npm
+    npx install-peerdeps --dev eslint-config-airbnb-base
+    ```
+
+    ```bash yarn
+    npx install-peerdeps --dev eslint-config-airbnb-base --yarn
+    ```
+
+    ```bash pnpm
+    npx install-peerdeps --dev eslint-config-airbnb-base --pnpm
+    ```
+
+    </CodeGroup>
+
+    The command installs:
+    - `eslint-config-airbnb-base`
+    - `eslint`
+    - `eslint-plugin-import`
+  </Step>
+
+  <Step title="Extend the config in your .eslintrc">
+    ```json .eslintrc.json
+    {
+      "extends": "airbnb-base"
+    }
+    ```
+  </Step>
+</Steps>
+
+## Configuration examples
+
+### Custom rules on top of the base config
+
+You can override or extend any rule after extending the shared config.
+
+```json .eslintrc.json
+{
+  "extends": "airbnb-base",
+  "rules": {
+    "no-console": "warn",
+    "import/prefer-default-export": "off"
+  }
+}
+```
+
+### React project with hooks and TypeScript parser
+
+```json .eslintrc.json
+{
+  "extends": [
+    "airbnb",
+    "airbnb/hooks"
+  ],
+  "parser": "@typescript-eslint/parser",
+  "parserOptions": {
+    "ecmaVersion": 2021,
+    "sourceType": "module",
+    "ecmaFeatures": {
+      "jsx": true
+    }
+  }
+}
+```
+
+### ES5 / legacy JavaScript
+
+Use the `airbnb-base/legacy` entry point for projects that do not use ES6+.
+
+```json .eslintrc.json
+{
+  "extends": "airbnb-base/legacy"
+}
+```
+
+## Whitespace-only mode
+
+Both packages expose a `/whitespace` entry point that errors only on whitespace rules and downgrades all other rules to warnings. This is useful for incremental adoption.
+
+```json .eslintrc.json
+{
+  "extends": "airbnb/whitespace"
+}
+```
+
+Or for the base package:
+
+```json .eslintrc.json
+{
+  "extends": "airbnb-base/whitespace"
+}
+```
+
+<Warning>
+The `airbnb/base` and `airbnb/legacy` entry points on `eslint-config-airbnb` are deprecated. Use `eslint-config-airbnb-base` directly instead.
+</Warning>

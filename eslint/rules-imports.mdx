@@ -1,0 +1,305 @@
+---
+title: 'Import rules'
+description: 'Overview of the Airbnb ESLint import rule set, covering import ordering, resolution, module hygiene, and dependency management.'
+keywords: ['eslint', 'airbnb', 'imports', 'import/order', 'no-duplicates', 'eslint-plugin-import']
+---
+
+The import rule file enforces consistent module usage patterns using [`eslint-plugin-import`](https://github.com/import-js/eslint-plugin-import). Rules are grouped into four categories: static analysis, helpful warnings, module system constraints, and style.
+
+Source: `eslint-config-airbnb-base/rules/imports`
+
+## Resolver configuration
+
+The config pre-configures the import resolver for Node.js module resolution. The following file extensions are recognized:
+
+```javascript
+extensions: ['.mjs', '.js', '.jsx']
+```
+
+Imports from the following locations are ignored:
+- `node_modules`
+- Files matching `\.(coffee|scss|css|less|hbs|svg|json)$`
+
+## Static analysis
+
+These rules verify that imports actually resolve at lint time.
+
+<AccordionGroup>
+  <Accordion title="import/no-unresolved — require resolvable import paths">
+    **Severity:** error
+
+    Import paths must resolve to an actual file or module. Both CommonJS and case-sensitive resolution are enforced.
+
+    ```javascript
+    // Bad — typo in module name
+    import foo from './fro';
+
+    // Good
+    import foo from './foo';
+    ```
+  </Accordion>
+
+  <Accordion title="import/named — require named imports to match named exports">
+    **Severity:** error
+
+    Named imports must correspond to actual named exports in the target module.
+
+    ```javascript
+    // Given: export const foo = 1;
+
+    // Bad
+    import { bar } from './module'; // 'bar' is not exported
+
+    // Good
+    import { foo } from './module';
+    ```
+  </Accordion>
+
+  <Accordion title="import/no-absolute-path — disallow absolute paths">
+    **Severity:** error
+
+    Absolute file system paths are not portable across machines and environments.
+
+    ```javascript
+    // Bad
+    import foo from '/home/user/project/src/foo';
+
+    // Good
+    import foo from '../src/foo';
+    ```
+  </Accordion>
+
+  <Accordion title="import/no-dynamic-require — disallow dynamic require()">
+    **Severity:** error
+
+    Dynamic `require()` calls (with a variable or expression as the argument) cannot be statically analyzed and make tree-shaking impossible.
+
+    ```javascript
+    // Bad
+    const mod = require(moduleName);
+
+    // Good
+    const mod = require('./specific-module');
+    ```
+  </Accordion>
+</AccordionGroup>
+
+## Helpful warnings
+
+<AccordionGroup>
+  <Accordion title="import/export — disallow invalid exports">
+    **Severity:** error
+
+    Catches invalid export patterns such as multiple default exports in a single file.
+  </Accordion>
+
+  <Accordion title="import/no-named-as-default — disallow using a named export as a default import">
+    **Severity:** error
+
+    If a module has a named export called `foo`, importing it as the default (`import foo from './module'`) is likely a mistake.
+  </Accordion>
+
+  <Accordion title="import/no-named-as-default-member — warn when accessing default export by named export name">
+    **Severity:** error
+
+    Accessing a property on a default import that matches a named export is usually a mistake.
+  </Accordion>
+
+  <Accordion title="import/no-extraneous-dependencies — disallow unlisted dependencies">
+    **Severity:** error
+
+    Imports must only reference packages listed in `dependencies` or `devDependencies` in `package.json`. Dev dependencies are permitted in:
+    - Test files (`test/**`, `**/__tests__/**`, `**/*.test.js`, etc.)
+    - Config files (`jest.config.js`, `webpack.config.js`, `rollup.config.js`, `.eslintrc.js`, etc.)
+  </Accordion>
+
+  <Accordion title="import/no-mutable-exports — disallow mutable exports">
+    **Severity:** error
+
+    Exporting `let` or `var` declarations allows callers to mutate the exported binding, which is almost never intentional.
+
+    ```javascript
+    // Bad
+    export let counter = 0;
+
+    // Good
+    export const counter = 0;
+    ```
+  </Accordion>
+
+  <Accordion title="import/no-self-import — disallow a module importing itself">
+    **Severity:** error
+
+    A module that imports itself will always cause an infinite loop or an empty object.
+  </Accordion>
+
+  <Accordion title="import/no-cycle — disallow circular dependencies">
+    **Severity:** error (unlimited depth)
+
+    Circular imports are analyzed at all depths. Circular dependencies make code harder to understand and can cause runtime issues with module initialization order.
+  </Accordion>
+</AccordionGroup>
+
+## Module system
+
+<AccordionGroup>
+  <Accordion title="import/no-amd — disallow AMD-style imports">
+    **Severity:** error
+
+    AMD `define()` and `require([])` calls are not allowed. Use ES module syntax instead.
+  </Accordion>
+
+  <Accordion title="import/no-import-module-exports — disallow mixing import and module.exports">
+    **Severity:** error
+
+    Using ES `import` statements alongside CommonJS `module.exports` in the same file is not allowed. Choose one module system per file.
+
+    ```javascript
+    // Bad
+    import foo from './foo';
+    module.exports = foo;
+    ```
+  </Accordion>
+</AccordionGroup>
+
+## Style
+
+<AccordionGroup>
+  <Accordion title="import/first — imports must come before other statements">
+    **Severity:** error
+
+    All `import` statements must appear at the top of the file, before any other code.
+
+    ```javascript
+    // Bad
+    const setup = require('./setup');
+    import React from 'react';
+
+    // Good
+    import React from 'react';
+    const setup = require('./setup');
+    ```
+  </Accordion>
+
+  <Accordion title="import/no-duplicates — disallow duplicate imports">
+    **Severity:** error
+
+    Multiple imports from the same module must be merged into a single import statement.
+
+    ```javascript
+    // Bad
+    import { foo } from './module';
+    import { bar } from './module';
+
+    // Good
+    import { foo, bar } from './module';
+    ```
+  </Accordion>
+
+  <Accordion title="import/extensions — omit file extensions for JS files">
+    **Severity:** error (`ignorePackages`)
+
+    File extensions for `.js`, `.mjs`, and `.jsx` files must be omitted from import paths. Extensions for other file types (e.g., `.json`, `.png`) are still required.
+
+    ```javascript
+    // Bad
+    import foo from './foo.js';
+
+    // Good
+    import foo from './foo';
+    ```
+  </Accordion>
+
+  <Accordion title="import/order — enforce import grouping order">
+    **Severity:** error
+
+    Imports must be grouped with builtin, external, and internal imports all together in the first group (no required separation between them by default).
+
+    ```javascript
+    // Good
+    import fs from 'fs';
+    import express from 'express';
+    import myLib from '../../lib/my-lib';
+    ```
+  </Accordion>
+
+  <Accordion title="import/newline-after-import — blank line after import block">
+    **Severity:** error
+
+    A blank line must follow the last `import` or `require` statement in the import block.
+
+    ```javascript
+    // Good
+    import React from 'react';
+    import PropTypes from 'prop-types';
+
+    function MyComponent() { ... }
+    ```
+  </Accordion>
+
+  <Accordion title="import/prefer-default-export — prefer default export when only one export">
+    **Severity:** error
+
+    Modules with a single export should use a default export rather than a named export.
+
+    ```javascript
+    // Bad
+    export const foo = 1;
+
+    // Good
+    const foo = 1;
+    export default foo;
+    ```
+  </Accordion>
+
+  <Accordion title="import/no-named-default — disallow default imports using named export syntax">
+    **Severity:** error
+
+    ```javascript
+    // Bad
+    import { default as foo } from './module';
+
+    // Good
+    import foo from './module';
+    ```
+  </Accordion>
+
+  <Accordion title="import/no-webpack-loader-syntax — disallow Webpack loader syntax in imports">
+    **Severity:** error
+
+    Webpack loader syntax (`import foo from 'loader!./file'`) couples source code to the build tool configuration.
+
+    ```javascript
+    // Bad
+    import styles from 'css-loader!./styles.css';
+    ```
+  </Accordion>
+
+  <Accordion title="import/no-useless-path-segments — disallow unnecessary path segments">
+    **Severity:** error
+
+    Path segments like `./` or `../` that do not change the resolved path must be removed.
+
+    ```javascript
+    // Bad
+    import foo from './../foo';
+    import bar from './bar/../baz';
+
+    // Good
+    import foo from '../foo';
+    import bar from './baz';
+    ```
+  </Accordion>
+
+  <Accordion title="import/no-relative-packages — disallow relative imports of other packages">
+    **Severity:** error
+
+    In monorepos, importing another package via a relative path bypasses that package's public API and build output. Import the package by its published name instead.
+  </Accordion>
+</AccordionGroup>
+
+## Related
+
+- [Best practices rules](/eslint/rules-best-practices)
+- [Style rules](/eslint/rules-style)
+- [eslint-config-airbnb-base](/eslint/eslint-config-airbnb-base)

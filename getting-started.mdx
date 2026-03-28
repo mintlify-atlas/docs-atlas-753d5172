@@ -1,0 +1,167 @@
+---
+title: "Getting started"
+description: "Two ways to adopt the Airbnb JavaScript Style Guide: read and apply it manually, or enforce it automatically with ESLint."
+---
+
+There are two ways to use this style guide. You can read through the rules and apply them by convention in code review, or you can install the companion ESLint config and have violations flagged automatically during development. Most teams do both.
+
+## Option 1: Read the guide
+
+Browse the rule categories in the sidebar. Each section covers a specific area of JavaScript with concrete examples of preferred and discouraged patterns, along with the reasoning behind each convention.
+
+Start with these sections if you're new to the guide:
+
+- [Types and references](/style-guide/types-references) — `const`, `let`, and how JavaScript types behave
+- [Functions](/style-guide/functions) — default parameters, arrow functions, and avoiding common pitfalls
+- [Naming conventions](/style-guide/naming-conventions) — consistent casing and naming patterns across your codebase
+
+## Option 2: Enforce with ESLint
+
+Installing the ESLint config is the most reliable way to adopt the style guide. Rules are checked automatically on every file save or CI run, so conventions are enforced consistently without relying on code review to catch everything.
+
+Choose the package that matches your project:
+
+<CardGroup cols={2}>
+  <Card title="eslint-config-airbnb" icon="react" href="/eslint/eslint-config-airbnb">
+    For React projects. Includes ECMAScript 6+ rules plus React, JSX, hooks, and accessibility rules.
+  </Card>
+  <Card title="eslint-config-airbnb-base" icon="js" href="/eslint/eslint-config-airbnb-base">
+    For non-React projects. Includes ECMAScript 6+ rules without any React plugins.
+  </Card>
+</CardGroup>
+
+### Install eslint-config-airbnb (with React)
+
+<Steps>
+  <Step title="Install the package and peer dependencies">
+    The config requires several peer dependencies. The easiest way to install everything at once is with `install-peerdeps`:
+
+    <CodeGroup>
+    ```bash npm
+    npx install-peerdeps --dev eslint-config-airbnb
+    ```
+
+    ```bash yarn
+    npx install-peerdeps --dev eslint-config-airbnb --yarn
+    ```
+
+    ```bash pnpm
+    npx install-peerdeps --dev eslint-config-airbnb --pnpm
+    ```
+    </CodeGroup>
+
+    This installs `eslint-config-airbnb` along with `eslint`, `eslint-plugin-import`, `eslint-plugin-react`, `eslint-plugin-react-hooks`, and `eslint-plugin-jsx-a11y`.
+  </Step>
+  <Step title="Add the config to your .eslintrc">
+    Create or update your `.eslintrc` file to extend the Airbnb config:
+
+    ```json .eslintrc
+    {
+      "extends": "airbnb"
+    }
+    ```
+
+    To also enable React Hooks rules, extend both configs:
+
+    ```json .eslintrc
+    {
+      "extends": ["airbnb", "airbnb/hooks"]
+    }
+    ```
+  </Step>
+  <Step title="Run the linter">
+    ```bash
+    npx eslint .
+    ```
+
+    ESLint will report any violations of the Airbnb style rules across your project.
+  </Step>
+</Steps>
+
+### Install eslint-config-airbnb-base (without React)
+
+<Steps>
+  <Step title="Install the package and peer dependencies">
+    <CodeGroup>
+    ```bash npm
+    npx install-peerdeps --dev eslint-config-airbnb-base
+    ```
+
+    ```bash yarn
+    npx install-peerdeps --dev eslint-config-airbnb-base --yarn
+    ```
+
+    ```bash pnpm
+    npx install-peerdeps --dev eslint-config-airbnb-base --pnpm
+    ```
+    </CodeGroup>
+
+    This installs `eslint-config-airbnb-base` along with `eslint` and `eslint-plugin-import`.
+  </Step>
+  <Step title="Add the config to your .eslintrc">
+    ```json .eslintrc
+    {
+      "extends": "airbnb-base"
+    }
+    ```
+  </Step>
+  <Step title="Run the linter">
+    ```bash
+    npx eslint .
+    ```
+  </Step>
+</Steps>
+
+## Adopting incrementally
+
+If you're adding the style guide to an existing codebase, enforcing every rule immediately can generate a large number of violations. A few approaches for a smoother rollout:
+
+**Start with whitespace only.** Both packages ship a `/whitespace` entry point that errors only on whitespace rules and downgrades all other rules to warnings:
+
+```json .eslintrc
+{
+  "extends": "airbnb/whitespace"
+}
+```
+
+**Use `--fix` to auto-correct.** Many style violations can be fixed automatically:
+
+```bash
+npx eslint . --fix
+```
+
+**Introduce rules gradually.** You can override specific rules in your `.eslintrc` to turn them off while you work toward full adoption:
+
+```json .eslintrc
+{
+  "extends": "airbnb-base",
+  "rules": {
+    "no-var": "warn"
+  }
+}
+```
+
+<Note>
+  To verify which peer dependency versions are required for your installed version of the config, run:
+
+  ```bash
+  npm info "eslint-config-airbnb@latest" peerDependencies
+  ```
+
+  or for the base config:
+
+  ```bash
+  npm info "eslint-config-airbnb-base@latest" peerDependencies
+  ```
+</Note>
+
+## Next steps
+
+<CardGroup cols={2}>
+  <Card title="Types and references" icon="cube" href="/style-guide/types-references">
+    Start with the foundational rules around types, `const`, and `let`.
+  </Card>
+  <Card title="ESLint config reference" icon="shield-check" href="/eslint/overview">
+    Learn about all available entry points and configuration options.
+  </Card>
+</CardGroup>

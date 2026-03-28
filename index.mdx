@@ -1,97 +1,85 @@
 ---
-title: "Introduction"
-description: "Welcome to the new home for your documentation"
+title: "Airbnb JavaScript Style Guide"
+description: "A mostly reasonable approach to JavaScript — Airbnb's comprehensive style guide for writing consistent, readable, and maintainable JavaScript."
 ---
 
-## Setting up
+A mostly reasonable approach to JavaScript. This guide covers everything from primitive types and variable declarations to ES6+ patterns, React/JSX conventions, and the ESLint configs that enforce it all automatically.
 
-Get your documentation site up and running in minutes.
-
-<Card
-  title="Start here"
-  icon="rocket"
-  href="/quickstart"
-  horizontal
->
-  Follow our three step quickstart guide.
-</Card>
-
-## Make it yours
-
-Design a docs site that looks great and empowers your users.
-
-<Columns cols={2}>
-  <Card
-    title="Edit locally"
-    icon="pen-to-square"
-    href="/development"
-  >
-    Edit your docs locally and preview them in real time.
+<CardGroup cols={2}>
+  <Card title="Getting Started" icon="rocket" href="/getting-started">
+    Set up ESLint with Airbnb's config in minutes and start writing consistent JavaScript today.
   </Card>
-  <Card
-    title="Customize your site"
-    icon="palette"
-    href="/essentials/settings"
-  >
-    Customize the design and colors of your site to match your brand.
+  <Card title="Core Language Rules" icon="code" href="/style-guide/types-references">
+    Explore rules for types, references, objects, arrays, functions, and modern ES6+ patterns.
   </Card>
-    <Card
-    title="Set up navigation"
-    icon="map"
-    href="/essentials/navigation"
-  >
-    Organize your docs to help users find what they need and succeed with your product.
+  <Card title="React & JSX Guide" icon="react" href="/style-guide/react-jsx">
+    Style conventions for React components, JSX syntax, props, hooks, and accessibility.
   </Card>
-  <Card
-    title="API documentation"
-    icon="terminal"
-    href="/api-reference/introduction"
-  >
-    Auto-generate API documentation from OpenAPI specifications.
+  <Card title="ESLint Config Reference" icon="shield-check" href="/eslint/overview">
+    Learn about the eslint-config-airbnb and eslint-config-airbnb-base npm packages.
   </Card>
-</Columns>
+</CardGroup>
 
-## Create beautiful pages
+## What's covered
 
-Everything you need to create world-class documentation.
+The Airbnb JavaScript Style Guide is organized into two main sections:
 
-<Columns cols={2}>
-  <Card
-    title="Write with MDX"
-    icon="pen-fancy"
-    href="/essentials/markdown"
-  >
-    Use MDX to style your docs pages.
+<CardGroup cols={2}>
+  <Card title="Style Guide" icon="book-open" href="/introduction">
+    **30+ rule categories** covering the entire JavaScript language surface — variables, functions, classes, modules, naming conventions, formatting, and more. Each rule includes rationale and good/bad examples.
   </Card>
-  <Card
-    title="Code samples"
-    icon="code"
-    href="/essentials/code"
-  >
-    Add sample code to demonstrate how to use your product.
+  <Card title="ESLint Packages" icon="npm" href="/eslint/installation">
+    **Two published npm packages** — `eslint-config-airbnb` (with React) and `eslint-config-airbnb-base` (without React) — to automatically enforce these rules in your projects.
   </Card>
-  <Card
-    title="Images"
-    icon="image"
-    href="/essentials/images"
-  >
-    Display images and other media.
-  </Card>
-  <Card
-    title="Reusable snippets"
-    icon="recycle"
-    href="/essentials/reusable-snippets"
-  >
-    Write once and reuse across your docs.
-  </Card>
-</Columns>
+</CardGroup>
 
-## Need inspiration?
+## Quick install
 
-<Card
-  title="See complete examples"
-  icon="stars"
-  href="https://mintlify.com/customers"
->
-  Browse our showcase of exceptional documentation sites.
-</Card>
+Get started immediately by installing the ESLint config that matches your project:
+
+<CodeGroup>
+```bash With React
+npx install-peerdeps --dev eslint-config-airbnb
+```
+
+```bash Without React
+npx install-peerdeps --dev eslint-config-airbnb-base
+```
+</CodeGroup>
+
+Then add to your `.eslintrc`:
+
+<CodeGroup>
+```json With React (.eslintrc)
+{
+  "extends": "airbnb"
+}
+```
+
+```json Without React (.eslintrc)
+{
+  "extends": "airbnb-base"
+}
+```
+</CodeGroup>
+
+## Style guide overview
+
+<Steps>
+  <Step title="Core Language">
+    Rules for [types and references](/style-guide/types-references), [objects and arrays](/style-guide/objects-arrays), [destructuring and strings](/style-guide/destructuring-strings).
+  </Step>
+  <Step title="Functions & Classes">
+    Conventions for [functions](/style-guide/functions), [arrow functions](/style-guide/arrow-functions), [classes and modules](/style-guide/classes-modules).
+  </Step>
+  <Step title="Code Style">
+    Guidelines for [formatting](/style-guide/formatting), [naming conventions](/style-guide/naming-conventions), [comments and events](/style-guide/comments-events).
+  </Step>
+  <Step title="Specialized Guides">
+    Additional guides for [React/JSX](/style-guide/react-jsx) and [CSS-in-JavaScript](/style-guide/css-in-javascript).
+  </Step>
+</Steps>
+
+<Note>
+  This guide assumes you are using [Babel](https://babeljs.io) and requires babel-preset-airbnb or equivalent. It also assumes you are installing shims/polyfills in your app, with airbnb-browser-shims or equivalent.
+</Note>

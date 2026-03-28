@@ -1,0 +1,473 @@
+---
+title: "Classes, constructors, and modules"
+description: "Rules for defining classes, using constructors correctly, and organizing code with ES modules."
+---
+
+## Classes & constructors
+
+Prefer the `class` syntax and ES modules over prototype manipulation and CommonJS.
+
+### 9.1 Always use `class`
+
+Avoid manipulating `prototype` directly. `class` syntax is more concise and easier to reason about.
+
+<Tabs>
+  <Tab title="Good">
+    ```javascript
+    class Queue {
+      constructor(contents = []) {
+        this.queue = [...contents];
+      }
+      pop() {
+        const value = this.queue[0];
+        this.queue.splice(0, 1);
+        return value;
+      }
+    }
+    ```
+  </Tab>
+  <Tab title="Bad">
+    ```javascript
+    function Queue(contents = []) {
+      this.queue = [...contents];
+    }
+    Queue.prototype.pop = function () {
+      const value = this.queue[0];
+      this.queue.splice(0, 1);
+      return value;
+    };
+    ```
+  </Tab>
+</Tabs>
+
+### 9.2 Use `extends` for inheritance
+
+`extends` is the built-in way to inherit prototype functionality without breaking `instanceof`.
+
+<Tabs>
+  <Tab title="Good">
+    ```javascript
+    class PeekableQueue extends Queue {
+      peek() {
+        return this.queue[0];
+      }
+    }
+    ```
+  </Tab>
+  <Tab title="Bad">
+    ```javascript
+    const inherits = require('inherits');
+    function PeekableQueue(contents) {
+      Queue.apply(this, contents);
+    }
+    inherits(PeekableQueue, Queue);
+    PeekableQueue.prototype.peek = function () {
+      return this.queue[0];
+    };
+    ```
+  </Tab>
+</Tabs>
+
+### 9.3 Methods can return `this` for chaining
+
+Returning `this` from methods enables fluent method chaining.
+
+<Tabs>
+  <Tab title="Good">
+    ```javascript
+    class Jedi {
+      jump() {
+        this.jumping = true;
+        return this;
+      }
+
+      setHeight(height) {
+        this.height = height;
+        return this;
+      }
+    }
+
+    const luke = new Jedi();
+
+    luke.jump()
+      .setHeight(20);
+    ```
+  </Tab>
+  <Tab title="Bad">
+    ```javascript
+    Jedi.prototype.jump = function () {
+      this.jumping = true;
+      return true;
+    };
+
+    Jedi.prototype.setHeight = function (height) {
+      this.height = height;
+    };
+
+    const luke = new Jedi();
+    luke.jump(); // => true
+    luke.setHeight(20); // => undefined
+    ```
+  </Tab>
+</Tabs>
+
+### 9.4 Custom `toString()` methods
+
+It's okay to write a custom `toString()` method. Make sure it works successfully and causes no side effects.
+
+```javascript
+class Jedi {
+  constructor(options = {}) {
+    this.name = options.name || 'no name';
+  }
+
+  getName() {
+    return this.name;
+  }
+
+  toString() {
+    return `Jedi - ${this.getName()}`;
+  }
+}
+```
+
+### 9.5 Avoid useless constructors
+
+Classes have a default constructor if one is not specified. An empty constructor or one that only delegates to a parent class is unnecessary.
+
+`eslint: no-useless-constructor`
+
+<Tabs>
+  <Tab title="Good">
+    ```javascript
+    class Rey extends Jedi {
+      constructor(...args) {
+        super(...args);
+        this.name = 'Rey';
+      }
+    }
+    ```
+  </Tab>
+  <Tab title="Bad">
+    ```javascript
+    // bad - empty constructor
+    class Jedi {
+      constructor() {}
+
+      getName() {
+        return this.name;
+      }
+    }
+
+    // bad - only delegates to parent
+    class Rey extends Jedi {
+      constructor(...args) {
+        super(...args);
+      }
+    }
+    ```
+  </Tab>
+</Tabs>
+
+### 9.6 Avoid duplicate class members
+
+`eslint: no-dupe-class-members`
+
+Duplicate class member declarations silently prefer the last one. Having duplicates is almost certainly a bug.
+
+<Tabs>
+  <Tab title="Good">
+    ```javascript
+    class Foo {
+      bar() { return 1; }
+    }
+
+    // or
+    class Foo {
+      bar() { return 2; }
+    }
+    ```
+  </Tab>
+  <Tab title="Bad">
+    ```javascript
+    class Foo {
+      bar() { return 1; }
+      bar() { return 2; }
+    }
+    ```
+  </Tab>
+</Tabs>
+
+<Warning>
+  Duplicate class members compile without error. The last definition silently wins, making this a common source of hard-to-spot bugs.
+</Warning>
+
+### 9.7 Class methods should use `this` or be static
+
+`eslint: class-methods-use-this`
+
+Class methods should use `this` or be made into a static method unless an external library or framework requires using specific non-static methods. Being an instance method should indicate that it behaves differently based on properties of the receiver.
+
+<Tabs>
+  <Tab title="Good">
+    ```javascript
+    // good - this is used
+    class Foo {
+      bar() {
+        console.log(this.bar);
+      }
+    }
+
+    // good - constructor is exempt
+    class Foo {
+      constructor() {
+        // ...
+      }
+    }
+
+    // good - static methods aren't expected to use this
+    class Foo {
+      static bar() {
+        console.log('bar');
+      }
+    }
+    ```
+  </Tab>
+  <Tab title="Bad">
+    ```javascript
+    class Foo {
+      bar() {
+        console.log('bar');
+      }
+    }
+    ```
+  </Tab>
+</Tabs>
+
+---
+
+## Modules
+
+Use ES module syntax (`import`/`export`) consistently.
+
+### 10.1 Always use modules
+
+Always use modules (`import`/`export`) over a non-standard module system. You can always transpile to your preferred module system.
+
+<Tabs>
+  <Tab title="Good">
+    ```javascript
+    // best
+    import { es6 } from './AirbnbStyleGuide';
+    export default es6;
+
+    // ok
+    import AirbnbStyleGuide from './AirbnbStyleGuide';
+    export default AirbnbStyleGuide.es6;
+    ```
+  </Tab>
+  <Tab title="Bad">
+    ```javascript
+    const AirbnbStyleGuide = require('./AirbnbStyleGuide');
+    module.exports = AirbnbStyleGuide.es6;
+    ```
+  </Tab>
+</Tabs>
+
+### 10.2 Do not use wildcard imports
+
+This ensures you have a single default export.
+
+<Tabs>
+  <Tab title="Good">
+    ```javascript
+    import AirbnbStyleGuide from './AirbnbStyleGuide';
+    ```
+  </Tab>
+  <Tab title="Bad">
+    ```javascript
+    import * as AirbnbStyleGuide from './AirbnbStyleGuide';
+    ```
+  </Tab>
+</Tabs>
+
+### 10.3 Do not export directly from an import
+
+Having one clear way to import and one clear way to export makes things consistent.
+
+<Tabs>
+  <Tab title="Good">
+    ```javascript
+    // filename es6.js
+    import { es6 } from './AirbnbStyleGuide';
+    export default es6;
+    ```
+  </Tab>
+  <Tab title="Bad">
+    ```javascript
+    // filename es6.js
+    export { es6 as default } from './AirbnbStyleGuide';
+    ```
+  </Tab>
+</Tabs>
+
+### 10.4 Only import from a path in one place
+
+`eslint: no-duplicate-imports`
+
+Having multiple lines that import from the same path can make code harder to maintain.
+
+<Tabs>
+  <Tab title="Good">
+    ```javascript
+    import foo, { named1, named2 } from 'foo';
+
+    // or
+    import foo, {
+      named1,
+      named2,
+    } from 'foo';
+    ```
+  </Tab>
+  <Tab title="Bad">
+    ```javascript
+    import foo from 'foo';
+    // … some other imports … //
+    import { named1, named2 } from 'foo';
+    ```
+  </Tab>
+</Tabs>
+
+### 10.5 Do not export mutable bindings
+
+`eslint: import/no-mutable-exports`
+
+Mutation should be avoided in general, but in particular when exporting mutable bindings. Only constant references should be exported.
+
+<Tabs>
+  <Tab title="Good">
+    ```javascript
+    const foo = 3;
+    export { foo };
+    ```
+  </Tab>
+  <Tab title="Bad">
+    ```javascript
+    let foo = 3;
+    export { foo };
+    ```
+  </Tab>
+</Tabs>
+
+### 10.6 Prefer default export for single-export modules
+
+`eslint: import/prefer-default-export`
+
+Files that only ever export one thing are more readable and maintainable.
+
+<Tabs>
+  <Tab title="Good">
+    ```javascript
+    export default function foo() {}
+    ```
+  </Tab>
+  <Tab title="Bad">
+    ```javascript
+    export function foo() {}
+    ```
+  </Tab>
+</Tabs>
+
+### 10.7 Put all `import`s above non-import statements
+
+`eslint: import/first`
+
+Since `import`s are hoisted, keeping them all at the top prevents surprising behavior.
+
+<Tabs>
+  <Tab title="Good">
+    ```javascript
+    import foo from 'foo';
+    import bar from 'bar';
+
+    foo.init();
+    ```
+  </Tab>
+  <Tab title="Bad">
+    ```javascript
+    import foo from 'foo';
+    foo.init();
+
+    import bar from 'bar';
+    ```
+  </Tab>
+</Tabs>
+
+### 10.8 Indent multiline imports
+
+`eslint: object-curly-newline`
+
+Multiline imports should be indented just like multiline array and object literals. The curly braces follow the same indentation rules as every other curly brace block in the style guide.
+
+<Tabs>
+  <Tab title="Good">
+    ```javascript
+    import {
+      longNameA,
+      longNameB,
+      longNameC,
+      longNameD,
+      longNameE,
+    } from 'path';
+    ```
+  </Tab>
+  <Tab title="Bad">
+    ```javascript
+    import {longNameA, longNameB, longNameC, longNameD, longNameE} from 'path';
+    ```
+  </Tab>
+</Tabs>
+
+### 10.9 Disallow Webpack loader syntax in imports
+
+`eslint: import/no-webpack-loader-syntax`
+
+Using Webpack syntax in imports couples the code to a module bundler. Prefer using the loader syntax in `webpack.config.js`.
+
+<Tabs>
+  <Tab title="Good">
+    ```javascript
+    import fooSass from 'foo.scss';
+    import barCss from 'bar.css';
+    ```
+  </Tab>
+  <Tab title="Bad">
+    ```javascript
+    import fooSass from 'css!sass!foo.scss';
+    import barCss from 'style!css!bar.css';
+    ```
+  </Tab>
+</Tabs>
+
+### 10.10 Do not include JavaScript file extensions
+
+`eslint: import/extensions`
+
+Including extensions inhibits refactoring and inappropriately hardcodes implementation details of the module you're importing in every consumer.
+
+<Tabs>
+  <Tab title="Good">
+    ```javascript
+    import foo from './foo';
+    import bar from './bar';
+    import baz from './baz';
+    ```
+  </Tab>
+  <Tab title="Bad">
+    ```javascript
+    import foo from './foo.js';
+    import bar from './bar.jsx';
+    import baz from './baz/index.jsx';
+    ```
+  </Tab>
+</Tabs>

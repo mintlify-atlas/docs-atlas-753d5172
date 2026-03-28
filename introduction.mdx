@@ -1,0 +1,69 @@
+---
+title: "Introduction"
+description: "A mostly reasonable approach to JavaScript — Airbnb's comprehensive style guide for writing consistent, readable, and maintainable JavaScript."
+---
+
+The Airbnb JavaScript Style Guide is a set of standards for writing JavaScript that has become one of the most widely adopted style guides in the industry. Its philosophy is captured in the tagline: *a mostly reasonable approach to JavaScript*.
+
+The guide doesn't aim for perfection or absolute consistency at all costs. Instead, it captures practical conventions that make code easier to read, reason about, and maintain across large teams and long-lived codebases.
+
+## Philosophy
+
+Every rule in the guide exists for a reason. Where it matters, each convention is accompanied by an explanation of *why* — not just *what*. This helps you understand the intent, so you can apply good judgment when edge cases arise.
+
+The guide takes a strong stance on ES6+ features. Modern JavaScript syntax — destructuring, arrow functions, template literals, `const`/`let`, modules — is not just permitted, it's preferred. The goal is idiomatic, modern JavaScript.
+
+<Note>
+  This guide assumes you are using [Babel](https://babeljs.io) and requires [babel-preset-airbnb](https://npmjs.com/babel-preset-airbnb) or the equivalent. It also assumes you are installing shims/polyfills in your app, with [airbnb-browser-shims](https://npmjs.com/airbnb-browser-shims) or the equivalent.
+</Note>
+
+## What's covered
+
+The style guide is organized into rule categories that span the full JavaScript language surface:
+
+<CardGroup cols={2}>
+  <Card title="Types and references" icon="cube" href="/style-guide/types-references">
+    Primitive vs. complex types, `const` over `var`, and when to use `let`.
+  </Card>
+  <Card title="Objects and arrays" icon="brackets-curly" href="/style-guide/objects-arrays">
+    Object shorthand, computed property names, spread syntax, and array destructuring.
+  </Card>
+  <Card title="Functions" icon="function" href="/style-guide/functions">
+    Default parameters, rest syntax, arrow functions, and avoiding the `arguments` object.
+  </Card>
+  <Card title="Classes and modules" icon="sitemap" href="/style-guide/classes-modules">
+    ES6 class syntax, `import`/`export` conventions, and module organization.
+  </Card>
+  <Card title="Naming conventions" icon="tag" href="/style-guide/naming-conventions">
+    camelCase, PascalCase, SCREAMING_SNAKE_CASE — when to use each, and why.
+  </Card>
+  <Card title="Formatting" icon="align-left" href="/style-guide/formatting">
+    Whitespace, semicolons, commas, and consistent code structure.
+  </Card>
+</CardGroup>
+
+## ESLint packages
+
+Reading the guide is one way to adopt these conventions. Enforcing them automatically is another. Airbnb publishes two ESLint configs that encode the rules from this guide directly into your linting pipeline:
+
+- **[eslint-config-airbnb](/eslint/eslint-config-airbnb)** — includes ECMAScript 6+ rules and React/JSX rules. Use this for React projects.
+- **[eslint-config-airbnb-base](/eslint/eslint-config-airbnb-base)** — includes ECMAScript 6+ rules without React plugins. Use this for non-React projects.
+
+Both packages are available on npm and are installed alongside their peer dependencies.
+
+## Other style guides
+
+This JavaScript guide is part of a broader family of Airbnb style guides:
+
+<CardGroup cols={2}>
+  <Card title="React / JSX" icon="react" href="/style-guide/react-jsx">
+    Style conventions for React components, JSX syntax, props, state, and hooks.
+  </Card>
+  <Card title="CSS-in-JavaScript" icon="paintbrush" href="/style-guide/css-in-javascript">
+    Conventions for styling components with CSS-in-JS libraries.
+  </Card>
+</CardGroup>
+
+<Tip>
+  Airbnb also maintains style guides for [CSS & Sass](https://github.com/airbnb/css) and [Ruby](https://github.com/airbnb/ruby), hosted separately on GitHub.
+</Tip>

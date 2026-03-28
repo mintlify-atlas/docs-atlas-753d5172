@@ -1,0 +1,310 @@
+---
+title: 'Best practices rules'
+description: 'Overview of the Airbnb ESLint best-practices rule set, covering error prevention, safe code patterns, and common pitfalls.'
+keywords: ['eslint', 'airbnb', 'best practices', 'no-param-reassign', 'eqeqeq', 'no-eval']
+---
+
+The best-practices rule file enforces safe, predictable JavaScript patterns. These rules catch common bugs, discourage error-prone idioms, and guide you toward modern language features.
+
+Source: `eslint-config-airbnb-base/rules/best-practices`
+
+## Equality and type safety
+
+<AccordionGroup>
+  <Accordion title="eqeqeq — require === and !==">
+    **Severity:** error
+
+    Requires strict equality operators (`===` and `!==`) everywhere. The `null` case is excluded to allow `value == null` as a shorthand for `value === null || value === undefined`.
+
+    ```javascript
+    // Bad
+    if (x == 1) { }
+
+    // Good
+    if (x === 1) { }
+    if (value == null) { } // allowed
+    ```
+  </Accordion>
+
+  <Accordion title="no-self-compare — disallow comparing a value to itself">
+    **Severity:** error
+
+    Comparing a value to itself is almost always a typo or logic error.
+
+    ```javascript
+    // Bad
+    if (x === x) { }
+    ```
+  </Accordion>
+</AccordionGroup>
+
+## Function and class patterns
+
+<AccordionGroup>
+  <Accordion title="no-param-reassign — disallow reassigning function parameters">
+    **Severity:** error
+
+    Reassigning function parameters can cause unexpected behavior, especially with arguments aliasing. The rule also disallows modifying parameter properties, with specific exceptions for common patterns.
+
+    Allowed property modifications:
+    - `acc` / `accumulator` — reduce accumulators
+    - `e` — event return values
+    - `ctx` / `context` — Koa routing
+    - `req` / `request` — Express requests
+    - `res` / `response` — Express responses
+    - `$scope` — Angular 1 scopes
+    - `staticContext` — ReactRouter context
+
+    ```javascript
+    // Bad
+    function double(n) {
+      n = n * 2; // reassignment
+      return n;
+    }
+
+    // Good
+    function double(n) {
+      const result = n * 2;
+      return result;
+    }
+    ```
+  </Accordion>
+
+  <Accordion title="class-methods-use-this — require class methods to use this">
+    **Severity:** error
+
+    Class methods that do not reference `this` should be static methods or standalone functions.
+  </Accordion>
+
+  <Accordion title="no-constructor-return — disallow returning a value in constructors">
+    **Severity:** error
+
+    Constructors must not return a value. Returning a primitive is silently ignored; returning an object replaces the newly created instance, which is almost always unintentional.
+  </Accordion>
+
+  <Accordion title="max-classes-per-file — limit one class per file">
+    **Severity:** error (max: 1)
+
+    Each file should export a single class to keep module responsibilities clear.
+  </Accordion>
+</AccordionGroup>
+
+## Dangerous and deprecated features
+
+<AccordionGroup>
+  <Accordion title="no-eval — disallow eval()">
+    **Severity:** error
+
+    `eval()` executes arbitrary code, creates security vulnerabilities, and prevents engine optimizations.
+  </Accordion>
+
+  <Accordion title="no-implied-eval — disallow eval()-like methods">
+    **Severity:** error
+
+    Prevents passing strings to `setTimeout`, `setInterval`, and `execScript`, which behave like `eval`.
+
+    ```javascript
+    // Bad
+    setTimeout('doSomething()', 1000);
+
+    // Good
+    setTimeout(doSomething, 1000);
+    ```
+  </Accordion>
+
+  <Accordion title="no-new-func — disallow the Function constructor">
+    **Severity:** error
+
+    `new Function(string)` is essentially `eval` and carries the same risks.
+  </Accordion>
+
+  <Accordion title="no-proto — disallow __proto__">
+    **Severity:** error
+
+    `__proto__` is a deprecated way to access an object's prototype. Use `Object.getPrototypeOf()` instead.
+  </Accordion>
+
+  <Accordion title="no-extend-native — disallow extending native prototypes">
+    **Severity:** error
+
+    Adding properties to built-in prototypes like `Array.prototype` can break other code unexpectedly.
+  </Accordion>
+
+  <Accordion title="no-script-url — disallow javascript: URLs">
+    **Severity:** error
+
+    `javascript:` URLs evaluate code in the page context, creating a cross-site scripting vector.
+  </Accordion>
+</AccordionGroup>
+
+## Code structure
+
+<AccordionGroup>
+  <Accordion title="consistent-return — require return statements to always or never specify a value">
+    **Severity:** error
+
+    A function must either always return a value or never return a value (other than `undefined`). Inconsistent returns make code harder to reason about.
+  </Accordion>
+
+  <Accordion title="default-case — require default in switch statements">
+    **Severity:** error
+
+    Switch statements must include a `default` clause. Use a `// no default` comment to explicitly opt out.
+
+    ```javascript
+    switch (action.type) {
+      case 'INCREMENT':
+        return state + 1;
+      default:
+        return state;
+    }
+    ```
+  </Accordion>
+
+  <Accordion title="guard-for-in — require if in for-in loops">
+    **Severity:** error
+
+    `for...in` loops iterate over the full prototype chain. An `if` check (`hasOwnProperty`) prevents processing inherited properties.
+
+    ```javascript
+    // Bad
+    for (const key in obj) {
+      doSomething(key);
+    }
+
+    // Good
+    for (const key in obj) {
+      if (Object.prototype.hasOwnProperty.call(obj, key)) {
+        doSomething(key);
+      }
+    }
+    ```
+  </Accordion>
+
+  <Accordion title="no-else-return — disallow else after return">
+    **Severity:** error
+
+    When a branch ends with a `return`, an `else` block is unnecessary and adds indentation.
+
+    ```javascript
+    // Bad
+    function foo(x) {
+      if (x > 0) {
+        return x;
+      } else {
+        return -x;
+      }
+    }
+
+    // Good
+    function foo(x) {
+      if (x > 0) {
+        return x;
+      }
+      return -x;
+    }
+    ```
+  </Accordion>
+
+  <Accordion title="no-lone-blocks — disallow unnecessary nested blocks">
+    **Severity:** error
+
+    Block statements outside of control flow are a no-op in non-strict mode and serve no purpose.
+  </Accordion>
+
+  <Accordion title="vars-on-top — require var declarations at the top of scope">
+    **Severity:** error
+
+    Because `var` declarations are hoisted, declaring them at the top of their scope makes the hoisting behavior explicit.
+  </Accordion>
+</AccordionGroup>
+
+## Expressions and statements
+
+<AccordionGroup>
+  <Accordion title="no-unused-expressions — disallow side-effect-free expressions">
+    **Severity:** error
+
+    An expression statement that has no side effect (e.g., `a && b` without using the result) is most likely a bug. Short-circuit evaluation, ternaries, and tagged template literals are not allowed as statements.
+
+    ```javascript
+    // Bad — no side effect
+    a && b;
+    a ? b : c;
+
+    // Good
+    a && b();
+    const result = a ? b : c;
+    ```
+  </Accordion>
+
+  <Accordion title="no-sequences — disallow the comma operator">
+    **Severity:** error
+
+    The comma operator evaluates both operands and returns the value of the last one. This is rarely intentional and can hide bugs.
+  </Accordion>
+
+  <Accordion title="no-throw-literal — restrict what can be thrown">
+    **Severity:** error
+
+    Only `Error` objects (or subclasses) should be thrown so that consumers can rely on stack traces and `.message`.
+
+    ```javascript
+    // Bad
+    throw 'Something went wrong';
+    throw 404;
+
+    // Good
+    throw new Error('Something went wrong');
+    ```
+  </Accordion>
+
+  <Accordion title="no-return-assign — disallow assignment in return statements">
+    **Severity:** error
+
+    Assignment inside a `return` statement is almost always a typo for `===`.
+  </Accordion>
+
+  <Accordion title="no-return-await — disallow redundant return await">
+    **Severity:** error
+
+    `return await promise` in an `async` function is redundant because the outer function already awaits the returned promise. Removing `await` avoids an unnecessary microtask tick and simplifies stack traces.
+  </Accordion>
+</AccordionGroup>
+
+## Restricted properties
+
+The config bans several legacy or unsafe property accesses:
+
+| Access | Replacement |
+|---|---|
+| `arguments.callee` | Deprecated; use named functions |
+| `global.isFinite` / `window.isFinite` | `Number.isFinite` |
+| `global.isNaN` / `window.isNaN` | `Number.isNaN` |
+| `obj.__defineGetter__` | `Object.defineProperty` |
+| `obj.__defineSetter__` | `Object.defineProperty` |
+| `Math.pow` | `**` exponentiation operator |
+
+## Async patterns
+
+<AccordionGroup>
+  <Accordion title="prefer-promise-reject-errors — use Error objects for Promise rejections">
+    **Severity:** error
+
+    Promises should be rejected with `Error` instances so that consumers have access to stack traces. Empty rejections (`Promise.reject()`) are allowed.
+
+    ```javascript
+    // Bad
+    Promise.reject('network error');
+
+    // Good
+    Promise.reject(new Error('network error'));
+    ```
+  </Accordion>
+</AccordionGroup>
+
+## Related
+
+- [Style rules](/eslint/rules-style)
+- [Import rules](/eslint/rules-imports)
+- [eslint-config-airbnb-base](/eslint/eslint-config-airbnb-base)

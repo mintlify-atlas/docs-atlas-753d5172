@@ -1,122 +1,101 @@
 {
   "$schema": "https://mintlify.com/docs.json",
-  "theme": "mint",
-  "name": "Mint Starter Kit",
+  "name": "Airbnb JavaScript Style Guide",
+  "theme": "palm",
   "colors": {
-    "primary": "#16A34A",
-    "light": "#07C983",
-    "dark": "#15803D"
+    "primary": "#848c8e",
+    "light": "#11161e",
+    "dark": "#cfd0d2"
   },
   "favicon": "/favicon.svg",
+  "logo": {
+    "light": "https://media.brand.dev/5ffd6ce4-2434-4b4b-920a-f8cacac8b48b.svg",
+    "dark": "https://media.brand.dev/5ffd6ce4-2434-4b4b-920a-f8cacac8b48b.svg"
+  },
+  "navbar": {
+    "primary": {
+      "type": "github",
+      "href": "https://github.com/airbnb/javascript"
+    }
+  },
+  "footer": {
+    "socials": {
+      "github": "https://github.com/airbnb/javascript"
+    }
+  },
   "navigation": {
     "tabs": [
       {
-        "tab": "Guides",
+        "tab": "Style Guide",
         "groups": [
           {
-            "group": "Getting started",
+            "group": "Introduction",
+            "pages": ["introduction", "getting-started"]
+          },
+          {
+            "group": "Core Language",
             "pages": [
-              "index",
-              "quickstart",
-              "development"
+              "style-guide/types-references",
+              "style-guide/objects-arrays",
+              "style-guide/destructuring-strings",
+              "style-guide/functions",
+              "style-guide/arrow-functions"
             ]
           },
           {
-            "group": "Customization",
+            "group": "Advanced Patterns",
             "pages": [
-              "essentials/settings",
-              "essentials/navigation"
+              "style-guide/classes-modules",
+              "style-guide/iterators-properties",
+              "style-guide/variables-hoisting",
+              "style-guide/control-flow"
             ]
           },
           {
-            "group": "Writing content",
+            "group": "Code Style",
             "pages": [
-              "essentials/markdown",
-              "essentials/code",
-              "essentials/images",
-              "essentials/reusable-snippets"
+              "style-guide/formatting",
+              "style-guide/naming-conventions",
+              "style-guide/comments-events"
             ]
           },
           {
-            "group": "AI tools",
+            "group": "Specialized Guides",
             "pages": [
-              "ai-tools/cursor",
-              "ai-tools/claude-code",
-              "ai-tools/windsurf"
+              "style-guide/react-jsx",
+              "style-guide/css-in-javascript"
             ]
           }
         ]
       },
       {
-        "tab": "API reference",
+        "tab": "ESLint Config",
         "groups": [
           {
-            "group": "API documentation",
+            "group": "Getting Started",
             "pages": [
-              "api-reference/introduction"
+              "eslint/overview",
+              "eslint/installation"
             ]
           },
           {
-            "group": "Endpoint examples",
+            "group": "Packages",
             "pages": [
-              "api-reference/endpoint/get",
-              "api-reference/endpoint/create",
-              "api-reference/endpoint/delete",
-              "api-reference/endpoint/webhook"
+              "eslint/eslint-config-airbnb",
+              "eslint/eslint-config-airbnb-base"
+            ]
+          },
+          {
+            "group": "Rule Categories",
+            "pages": [
+              "eslint/rules-best-practices",
+              "eslint/rules-style",
+              "eslint/rules-imports",
+              "eslint/rules-react"
             ]
           }
         ]
       }
-    ],
-    "global": {
-      "anchors": [
-        {
-          "anchor": "Documentation",
-          "href": "https://mintlify.com/docs",
-          "icon": "book-open-cover"
-        },
-        {
-          "anchor": "Blog",
-          "href": "https://mintlify.com/blog",
-          "icon": "newspaper"
-        }
-      ]
-    }
-  },
-  "logo": {
-    "light": "/logo/light.svg",
-    "dark": "/logo/dark.svg"
-  },
-  "navbar": {
-    "links": [
-      {
-        "label": "Support",
-        "href": "mailto:hi@mintlify.com"
-      }
-    ],
-    "primary": {
-      "type": "button",
-      "label": "Dashboard",
-      "href": "https://dashboard.mintlify.com"
-    }
-  },
-  "contextual": {
-    "options": [
-     "copy",
-     "view",
-     "chatgpt",
-     "claude",
-     "perplexity",
-     "mcp",
-     "cursor",
-     "vscode"
-   ]
-  },
-  "footer": {
-    "socials": {
-      "x": "https://x.com/mintlify",
-      "github": "https://github.com/mintlify",
-      "linkedin": "https://linkedin.com/company/mintlify"
-    }
+    ]
   }
 }

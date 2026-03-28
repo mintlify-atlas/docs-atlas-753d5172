@@ -1,0 +1,463 @@
+---
+title: 'React rules'
+description: 'Overview of the Airbnb ESLint React rule set, covering JSX formatting, component structure, prop types, and lifecycle patterns.'
+keywords: ['eslint', 'airbnb', 'react', 'jsx', 'prop-types', 'hooks', 'eslint-plugin-react']
+---
+
+The React rule file adds linting for JSX syntax, React component patterns, and prop validation using [`eslint-plugin-react`](https://github.com/jsx-eslint/eslint-plugin-react). These rules are only active when you extend `eslint-config-airbnb` (not `eslint-config-airbnb-base`).
+
+Source: `eslint-config-airbnb/rules/react`
+
+<Note>
+The React rules file also adjusts two base rules for React compatibility: `no-underscore-dangle` is extended to allow `__REDUX_DEVTOOLS_EXTENSION_COMPOSE__`, and `class-methods-use-this` is configured to exempt all React lifecycle methods.
+</Note>
+
+## JSX formatting
+
+<AccordionGroup>
+  <Accordion title="jsx-quotes — require double quotes in JSX attributes">
+    **Severity:** error
+
+    JSX attribute values must use double quotes, unlike JavaScript strings which use single quotes.
+
+    ```jsx
+    // Bad
+    <Component className='foo' />
+
+    // Good
+    <Component className="foo" />
+    ```
+  </Accordion>
+
+  <Accordion title="react/jsx-indent — 2-space indentation in JSX">
+    **Severity:** error (2 spaces)
+
+    JSX elements must be indented with 2 spaces, consistent with the base style rules.
+  </Accordion>
+
+  <Accordion title="react/jsx-indent-props — 2-space indentation for props">
+    **Severity:** error (2 spaces)
+
+    Props on a multiline JSX element must be indented 2 spaces from the opening tag.
+
+    ```jsx
+    // Good
+    <Component
+      foo="bar"
+      baz="qux"
+    />
+    ```
+  </Accordion>
+
+  <Accordion title="react/jsx-closing-bracket-location — align closing bracket with opening tag">
+    **Severity:** error (`line-aligned`)
+
+    The closing `/>` or `>` of a multiline JSX element must align with the line that contains the opening tag.
+
+    ```jsx
+    // Good
+    <Component
+      foo="bar"
+    />
+    ```
+  </Accordion>
+
+  <Accordion title="react/jsx-closing-tag-location — align closing tag with opening tag">
+    **Severity:** error
+
+    The closing tag of a multiline JSX element must be on its own line and aligned with the opening tag.
+  </Accordion>
+
+  <Accordion title="react/jsx-curly-spacing — no spaces inside JSX curly braces">
+    **Severity:** error (`never`)
+
+    ```jsx
+    // Bad
+    <Component foo={ bar } />
+
+    // Good
+    <Component foo={bar} />
+    ```
+  </Accordion>
+
+  <Accordion title="react/jsx-equals-spacing — no spaces around JSX attribute equals">
+    **Severity:** error (`never`)
+
+    ```jsx
+    // Bad
+    <Component foo = {bar} />
+
+    // Good
+    <Component foo={bar} />
+    ```
+  </Accordion>
+
+  <Accordion title="react/jsx-tag-spacing — consistent whitespace in JSX tags">
+    **Severity:** error
+
+    Rules:
+    - No space before the closing slash of self-closing elements
+    - Space before closing `/>` of self-closing elements
+    - No space after the opening `<`
+    - No space before the closing `>`
+
+    ```jsx
+    // Good
+    <Component />
+    <Component></Component>
+    ```
+  </Accordion>
+
+  <Accordion title="react/jsx-wrap-multilines — wrap multiline JSX in parentheses">
+    **Severity:** error
+
+    JSX that spans multiple lines must be wrapped in parentheses in: declarations, assignments, return statements, arrow function bodies, conditionals, logical expressions, and props.
+
+    ```jsx
+    // Good
+    const element = (
+      <div>
+        <span>Hello</span>
+      </div>
+    );
+    ```
+  </Accordion>
+
+  <Accordion title="react/jsx-first-prop-new-line — first prop on a new line in multiline elements">
+    **Severity:** error (`multiline-multiprop`)
+
+    When a JSX element has multiple props and spans multiple lines, the first prop must be on a new line.
+  </Accordion>
+
+  <Accordion title="react/jsx-max-props-per-line — one prop per line in multiline elements">
+    **Severity:** error (max: 1 when multiline)
+
+    Multiline JSX elements must have at most one prop per line.
+  </Accordion>
+
+  <Accordion title="react/jsx-one-expression-per-line — one expression per line">
+    **Severity:** error (allow single child)
+
+    Each JSX expression must be on its own line. Single-child elements are exempt.
+  </Accordion>
+
+  <Accordion title="react/jsx-curly-brace-presence — disallow unnecessary curly braces">
+    **Severity:** error (`never` for props and children)
+
+    Do not use curly braces around string literals in props or children when they are not needed.
+
+    ```jsx
+    // Bad
+    <Component foo={'bar'}>{'Hello'}</Component>
+
+    // Good
+    <Component foo="bar">Hello</Component>
+    ```
+  </Accordion>
+</AccordionGroup>
+
+## Component structure
+
+<AccordionGroup>
+  <Accordion title="react/prefer-stateless-function — prefer function components over class components">
+    **Severity:** error (ignorePureComponents: true)
+
+    Class components that do not use state, lifecycle methods, or refs should be written as function components. Pure components (`React.PureComponent`) are exempt.
+  </Accordion>
+
+  <Accordion title="react/prefer-es6-class — require ES6 classes for class components">
+    **Severity:** error
+
+    When a class component is needed, it must use the ES6 `class` syntax rather than `React.createClass`.
+  </Accordion>
+
+  <Accordion title="react/function-component-definition — enforce function declaration style">
+    **Severity:** error
+
+    Named function components must use `function` declarations or `function` expressions. Unnamed components must use `function` expressions.
+
+    ```jsx
+    // Good
+    function MyComponent({ name }) {
+      return <div>{name}</div>;
+    }
+    ```
+  </Accordion>
+
+  <Accordion title="react/sort-comp — enforce component method order">
+    **Severity:** error
+
+    Class component methods must appear in this order:
+    1. Static variables
+    2. Static methods
+    3. Instance variables
+    4. Lifecycle methods
+    5. Event handlers (`handle*`, `on*`)
+    6. Getters and setters
+    7. Other instance methods
+    8. Render helpers (`render*`)
+    9. `render`
+  </Accordion>
+
+  <Accordion title="react/state-in-constructor — initialize state in constructor">
+    **Severity:** error
+
+    Component state must be initialized in the constructor, not as a class field.
+  </Accordion>
+
+  <Accordion title="react/static-property-placement — static properties as property assignments">
+    **Severity:** error
+
+    Static component properties (`defaultProps`, `propTypes`, `displayName`) must be declared as property assignments after the class definition, not as static class fields.
+  </Accordion>
+
+  <Accordion title="react/destructuring-assignment — always destructure props and state">
+    **Severity:** error (`always`)
+
+    Props and state must always be destructured before use.
+
+    ```jsx
+    // Bad
+    function MyComponent(props) {
+      return <div>{props.name}</div>;
+    }
+
+    // Good
+    function MyComponent({ name }) {
+      return <div>{name}</div>;
+    }
+    ```
+  </Accordion>
+</AccordionGroup>
+
+## Props and prop types
+
+<AccordionGroup>
+  <Accordion title="react/prop-types — require prop type definitions">
+    **Severity:** error
+
+    Every prop used in a component must be declared in `propTypes`. This catches typos and documents component contracts.
+  </Accordion>
+
+  <Accordion title="react/require-default-props — require defaultProps for non-required props">
+    **Severity:** error
+
+    Props that are not marked as required in `propTypes` must have a corresponding entry in `defaultProps`.
+  </Accordion>
+
+  <Accordion title="react/default-props-match-prop-types — defaultProps must match propTypes">
+    **Severity:** error
+
+    Every entry in `defaultProps` must correspond to a non-required prop in `propTypes`.
+  </Accordion>
+
+  <Accordion title="react/forbid-prop-types — disallow loose prop types">
+    **Severity:** error
+
+    The following vague prop types are forbidden: `any`, `array`, `object`. Use more specific shapes instead.
+
+    ```javascript
+    // Bad
+    MyComponent.propTypes = {
+      data: PropTypes.object,
+    };
+
+    // Good
+    MyComponent.propTypes = {
+      data: PropTypes.shape({
+        id: PropTypes.number.isRequired,
+        name: PropTypes.string.isRequired,
+      }),
+    };
+    ```
+  </Accordion>
+
+  <Accordion title="react/no-unused-prop-types — disallow unused prop type definitions">
+    **Severity:** error
+
+    Prop types that are declared but never referenced in the component are removed.
+  </Accordion>
+
+  <Accordion title="react/jsx-props-no-spreading — disallow JSX prop spreading">
+    **Severity:** error
+
+    Spreading props onto HTML elements and custom components is disallowed. Explicit spread via `explicitSpread: 'ignore'` allows controlled spreading.
+
+    ```jsx
+    // Bad
+    <Component {...props} />
+
+    // You must pass props explicitly
+    <Component foo={props.foo} bar={props.bar} />
+    ```
+  </Accordion>
+
+  <Accordion title="react/prefer-exact-props — require exact prop definitions">
+    **Severity:** error
+
+    Components should define exact prop shapes so that extra props are caught at lint time.
+  </Accordion>
+</AccordionGroup>
+
+## Safety and correctness
+
+<AccordionGroup>
+  <Accordion title="react/no-deprecated — disallow deprecated React APIs">
+    **Severity:** error
+
+    Flags use of lifecycle methods and APIs that React has deprecated, such as `componentWillMount` and `findDOMNode`.
+  </Accordion>
+
+  <Accordion title="react/no-danger — warn against dangerouslySetInnerHTML">
+    **Severity:** warn
+
+    Using `dangerouslySetInnerHTML` creates XSS risk. The rule warns rather than errors to allow intentional usage, but every use should be carefully reviewed.
+  </Accordion>
+
+  <Accordion title="react/no-danger-with-children — disallow children alongside dangerouslySetInnerHTML">
+    **Severity:** error
+
+    A React element cannot have both children and `dangerouslySetInnerHTML` — React will throw at runtime.
+  </Accordion>
+
+  <Accordion title="react/no-array-index-key — disallow array index as key prop">
+    **Severity:** error
+
+    Using the array index as a React key causes incorrect reconciliation when the list is reordered or items are inserted. Use a stable, unique identifier instead.
+
+    ```jsx
+    // Bad
+    items.map((item, index) => <Item key={index} {...item} />)
+
+    // Good
+    items.map((item) => <Item key={item.id} {...item} />)
+    ```
+  </Accordion>
+
+  <Accordion title="react/no-unstable-nested-components — disallow component definitions inside render">
+    **Severity:** error
+
+    Defining a component inside another component's render function creates a new component type on every render, forcing full unmount/remount.
+  </Accordion>
+
+  <Accordion title="react/no-access-state-in-setstate — disallow this.state inside setState">
+    **Severity:** error
+
+    Reading `this.state` inside `setState` is unreliable because state updates are batched. Use the functional form of `setState` instead.
+
+    ```javascript
+    // Bad
+    this.setState({ count: this.state.count + 1 });
+
+    // Good
+    this.setState((prevState) => ({ count: prevState.count + 1 }));
+    ```
+  </Accordion>
+
+  <Accordion title="react/no-string-refs — disallow string refs">
+    **Severity:** error
+
+    String refs (`ref="myRef"`) are a legacy API. Use `React.createRef()` or the `useRef` hook instead.
+  </Accordion>
+
+  <Accordion title="react/jsx-no-target-blank — require rel on target=_blank links">
+    **Severity:** error
+
+    Links with `target="_blank"` must include `rel="noopener noreferrer"` to prevent tab-napping attacks. This applies to dynamic links too.
+  </Accordion>
+
+  <Accordion title="react/jsx-no-script-url — disallow javascript: URLs in JSX props">
+    **Severity:** error
+
+    Attributes like `href="javascript:void(0)"` execute code and are an XSS vector. Also applied to the `to` prop of `Link` components.
+  </Accordion>
+
+  <Accordion title="react/no-unescaped-entities — disallow unescaped HTML entities">
+    **Severity:** error
+
+    Characters like `"`, `'`, `{`, and `>` must be escaped in JSX text content to avoid parser ambiguity.
+  </Accordion>
+
+  <Accordion title="react/jsx-no-constructed-context-values — disallow non-stable context values">
+    **Severity:** error
+
+    Passing a newly created object or array literal as a context value causes all consumers to re-render on every render cycle. Extract the value to a stable variable.
+  </Accordion>
+
+  <Accordion title="react/no-unused-state — disallow unused state">
+    **Severity:** error
+
+    State properties that are defined but never read are removed.
+  </Accordion>
+
+  <Accordion title="react/no-redundant-should-component-update — disallow shouldComponentUpdate in PureComponent">
+    **Severity:** error
+
+    `React.PureComponent` already performs shallow prop and state comparison. Adding `shouldComponentUpdate` overrides this behavior and is redundant (or a misuse of `PureComponent`).
+  </Accordion>
+</AccordionGroup>
+
+## JSX file conventions
+
+<AccordionGroup>
+  <Accordion title="react/jsx-filename-extension — JSX only in .jsx files">
+    **Severity:** error
+
+    JSX syntax is only allowed in `.jsx` files. This makes it easy to identify React components by file extension.
+
+    <Tip>
+    If your project uses TypeScript, override this rule to also allow `.tsx` files: `"react/jsx-filename-extension": ["error", { "extensions": [".jsx", ".tsx"] }]`
+    </Tip>
+  </Accordion>
+
+  <Accordion title="react/jsx-pascal-case — require PascalCase for component names">
+    **Severity:** error
+
+    User-defined JSX components must start with a capital letter. All-caps names (e.g., `SVG`) are allowed.
+  </Accordion>
+
+  <Accordion title="react/self-closing-comp — require self-closing tags for childless elements">
+    **Severity:** error
+
+    ```jsx
+    // Bad
+    <Component></Component>
+
+    // Good
+    <Component />
+    ```
+  </Accordion>
+
+  <Accordion title="react/jsx-fragments — prefer shorthand fragment syntax">
+    **Severity:** error (`syntax`)
+
+    ```jsx
+    // Bad
+    <React.Fragment><Child /></React.Fragment>
+
+    // Good
+    <><Child /></>
+    ```
+  </Accordion>
+
+  <Accordion title="react/jsx-no-useless-fragment — disallow unnecessary fragments">
+    **Severity:** error
+
+    A fragment that wraps only a single child is unnecessary.
+
+    ```jsx
+    // Bad
+    <><Child /></>
+
+    // Good
+    <Child />
+    ```
+  </Accordion>
+</AccordionGroup>
+
+## Related
+
+- [eslint-config-airbnb](/eslint/eslint-config-airbnb)
+- [Best practices rules](/eslint/rules-best-practices)
+- [Style rules](/eslint/rules-style)
+- [Import rules](/eslint/rules-imports)

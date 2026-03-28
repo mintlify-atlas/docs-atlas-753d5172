@@ -1,0 +1,335 @@
+---
+title: 'Style rules'
+description: 'Overview of the Airbnb ESLint style rule set, covering formatting, spacing, naming conventions, and code structure.'
+keywords: ['eslint', 'airbnb', 'style', 'formatting', 'camelcase', 'indent', 'semicolons']
+---
+
+The style rule file enforces consistent formatting and naming conventions across a codebase. These rules make code easier to read and review by eliminating stylistic variation.
+
+Source: `eslint-config-airbnb-base/rules/style`
+
+## Indentation and whitespace
+
+<AccordionGroup>
+  <Accordion title="indent — 2-space indentation">
+    **Severity:** error (2 spaces)
+
+    All code must use 2-space indentation. `switch` case clauses are indented one level from the `switch` keyword. JSX nodes are excluded from this rule (handled separately by `react/jsx-indent`).
+
+    ```javascript
+    // Good
+    function greet(name) {
+      if (name) {
+        return `Hello, ${name}`;
+      }
+      return 'Hello';
+    }
+    ```
+  </Accordion>
+
+  <Accordion title="no-tabs — disallow tab characters">
+    **Severity:** error
+
+    Tabs are not allowed anywhere in the source code. Use spaces only.
+  </Accordion>
+
+  <Accordion title="no-trailing-spaces — disallow trailing whitespace">
+    **Severity:** error
+
+    Lines must not end with whitespace characters. This applies to blank lines and comment lines.
+  </Accordion>
+
+  <Accordion title="no-multiple-empty-lines — limit consecutive blank lines">
+    **Severity:** error (max: 1)
+
+    At most one consecutive blank line is allowed within a file. No blank lines are allowed at the beginning or end of a file.
+  </Accordion>
+
+  <Accordion title="eol-last — require newline at end of file">
+    **Severity:** error
+
+    Files must end with a newline character, following POSIX convention and avoiding noisy diffs.
+  </Accordion>
+
+  <Accordion title="linebreak-style — require Unix line endings">
+    **Severity:** error
+
+    Only `\n` (LF) line endings are allowed. CRLF (`\r\n`) line endings are rejected. Configure your editor and Git to use LF on all platforms.
+  </Accordion>
+</AccordionGroup>
+
+## Quotes and semicolons
+
+<AccordionGroup>
+  <Accordion title="quotes — single quotes">
+    **Severity:** error
+
+    String literals must use single quotes. Double quotes are allowed when the string contains a single quote to avoid escaping.
+
+    ```javascript
+    // Good
+    const name = 'Alice';
+    const message = "It's fine to use double quotes here";
+    ```
+  </Accordion>
+
+  <Accordion title="semi — require semicolons">
+    **Severity:** error
+
+    Statements must end with a semicolon. The rule relies on `semi-style: last`, so semicolons belong at the end of a line, not the beginning.
+
+    ```javascript
+    // Good
+    const x = 1;
+    doSomething();
+    ```
+  </Accordion>
+
+  <Accordion title="jsx-quotes — double quotes in JSX attributes">
+    **Severity:** off (base); error in React config
+
+    JSX attribute values must use double quotes. This is enabled by the `eslint-config-airbnb` React rule set.
+
+    ```jsx
+    // Good
+    <Component className="foo" />
+    ```
+  </Accordion>
+</AccordionGroup>
+
+## Naming conventions
+
+<AccordionGroup>
+  <Accordion title="camelcase — require camelCase identifiers">
+    **Severity:** error
+
+    Variable and function names must use camelCase. Object property names are exempt (`properties: 'never'`). Destructured variables are not required to be renamed.
+
+    ```javascript
+    // Bad
+    const my_variable = 1;
+
+    // Good
+    const myVariable = 1;
+    ```
+  </Accordion>
+
+  <Accordion title="new-cap — require PascalCase for constructors">
+    **Severity:** error
+
+    Constructor functions and classes called with `new` must start with a capital letter. Functions starting with a capital letter must be called with `new`. Exceptions: `Immutable.Map`, `Immutable.Set`, `Immutable.List`.
+  </Accordion>
+
+  <Accordion title="no-underscore-dangle — disallow dangling underscores">
+    **Severity:** error
+
+    Identifiers must not start or end with underscores. This convention suggests private members, which JavaScript now handles with `#private` fields.
+  </Accordion>
+</AccordionGroup>
+
+## Commas and object literals
+
+<AccordionGroup>
+  <Accordion title="comma-dangle — require trailing commas in multiline literals">
+    **Severity:** error (`always-multiline`)
+
+    Trailing commas are required in multiline arrays, objects, imports, exports, and function parameters. Single-line literals do not require trailing commas.
+
+    ```javascript
+    // Good
+    const obj = {
+      a: 1,
+      b: 2,
+    };
+
+    const arr = [
+      'one',
+      'two',
+    ];
+    ```
+  </Accordion>
+
+  <Accordion title="comma-style — last comma">
+    **Severity:** error
+
+    Commas must appear at the end of the line, not at the beginning.
+
+    ```javascript
+    // Bad
+    const obj = {
+        a: 1
+      , b: 2
+    };
+
+    // Good
+    const obj = {
+      a: 1,
+      b: 2,
+    };
+    ```
+  </Accordion>
+
+  <Accordion title="object-curly-spacing — require spaces inside braces">
+    **Severity:** error (`always`)
+
+    Object literals and destructuring patterns must have spaces after `{` and before `}`.
+
+    ```javascript
+    // Bad
+    const {a, b} = obj;
+
+    // Good
+    const { a, b } = obj;
+    ```
+  </Accordion>
+
+  <Accordion title="quote-props — only quote properties when necessary">
+    **Severity:** error (`as-needed`)
+
+    Object property keys must not be quoted unless they are not valid identifiers (e.g., reserved words or hyphenated strings).
+
+    ```javascript
+    // Bad
+    const obj = { 'foo': 1 };
+
+    // Good
+    const obj = { foo: 1, 'kebab-case': 2 };
+    ```
+  </Accordion>
+</AccordionGroup>
+
+## Line length and line breaks
+
+<AccordionGroup>
+  <Accordion title="max-len — 100-character line limit">
+    **Severity:** error (100 characters, tab width: 2)
+
+    Lines must not exceed 100 characters. URLs, regular expression literals, strings, and template literals are exempt from this limit. Comments are not exempt.
+  </Accordion>
+
+  <Accordion title="newline-per-chained-call — newline for deeply chained calls">
+    **Severity:** error (depth: 4)
+
+    Method chains deeper than 4 must have each call on its own line.
+
+    ```javascript
+    // Good — chain depth ≤ 4
+    foo.bar().baz().qux();
+
+    // Good — chain depth > 4, broken across lines
+    foo
+      .bar()
+      .baz()
+      .qux()
+      .quux();
+    ```
+  </Accordion>
+
+  <Accordion title="function-paren-newline — consistent line breaks in function arguments">
+    **Severity:** error (`multiline-arguments`)
+
+    If any argument in a function call spans multiple lines, all arguments must each be on their own line.
+  </Accordion>
+</AccordionGroup>
+
+## Control flow and operators
+
+<AccordionGroup>
+  <Accordion title="no-nested-ternary — disallow nested ternary expressions">
+    **Severity:** error
+
+    Nested ternaries are difficult to read. Extract them into variables or `if` statements.
+
+    ```javascript
+    // Bad
+    const result = a ? b ? c : d : e;
+
+    // Good
+    const inner = b ? c : d;
+    const result = a ? inner : e;
+    ```
+  </Accordion>
+
+  <Accordion title="no-mixed-operators — disallow mixing operator groups">
+    **Severity:** error
+
+    Mixing operators of different precedence groups without parentheses makes evaluation order unclear. Use explicit parentheses.
+
+    ```javascript
+    // Bad
+    const x = a + b * c;
+
+    // Good
+    const x = a + (b * c);
+    ```
+  </Accordion>
+
+  <Accordion title="no-plusplus — disallow ++ and --">
+    **Severity:** error
+
+    The `++` and `--` unary operators interact with automatic semicolon insertion in non-obvious ways. Use `+= 1` and `-= 1` instead.
+  </Accordion>
+
+  <Accordion title="no-restricted-syntax — ban for-in and for-of loops">
+    **Severity:** error
+
+    The following syntax forms are banned:
+
+    | Syntax | Reason |
+    |---|---|
+    | `for...in` | Iterates the prototype chain; use `Object.keys/values/entries` |
+    | `for...of` | Requires regenerator-runtime; prefer array iteration methods |
+    | Labeled statements | Hard to maintain; essentially `GOTO` |
+    | `with` statement | Makes code unpredictable; disallowed in strict mode |
+  </Accordion>
+
+  <Accordion title="prefer-exponentiation-operator — use ** instead of Math.pow">
+    **Severity:** error
+
+    ```javascript
+    // Bad
+    Math.pow(2, 10);
+
+    // Good
+    2 ** 10;
+    ```
+  </Accordion>
+</AccordionGroup>
+
+## Variable declarations
+
+<AccordionGroup>
+  <Accordion title="one-var — one declaration per statement">
+    **Severity:** error (`never`)
+
+    Each variable must be declared in its own statement rather than grouping multiple declarations with commas.
+
+    ```javascript
+    // Bad
+    let a, b, c;
+
+    // Good
+    let a;
+    let b;
+    let c;
+    ```
+  </Accordion>
+
+  <Accordion title="prefer-object-spread — prefer spread over Object.assign">
+    **Severity:** error
+
+    ```javascript
+    // Bad
+    const merged = Object.assign({}, defaults, options);
+
+    // Good
+    const merged = { ...defaults, ...options };
+    ```
+  </Accordion>
+</AccordionGroup>
+
+## Related
+
+- [Best practices rules](/eslint/rules-best-practices)
+- [Import rules](/eslint/rules-imports)
+- [eslint-config-airbnb-base](/eslint/eslint-config-airbnb-base)
